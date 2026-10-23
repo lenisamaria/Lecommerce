@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loja de Cosméticos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 class="logo">Minha Loja de Beleza</h1>
+    <div class="barra">
+      <select id="categorias"><option value="">Todas as categorias</option></select>
+      <input id="busca" type="search" placeholder="Buscar produto (ex.: batom vermelho)">
+      <button id="btn-buscar">Buscar</button>
+      <button id="btn-login">Entrar</button>
+      <button id="btn-carrinho">🛒 Carrinho (<span id="qtd-carrinho">0</span>)</button>
+    </div>
+  </header>
+
+  <main>
+    <h2 id="titulo-lista">Produtos</h2>
+    <div id="lista" class="grade"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
