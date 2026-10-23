@@ -6,6 +6,7 @@ const app = express();
 app.use(express.json()); // permite receber JSON no corpo das requisições
 app.use(express.static(path.join(__dirname, '..', 'public'))); // serve a pasta public/
 app.use('/api', require('./routes/catalogo')); // todas as rotas começam com /api
+app.use('/api', require('./routes/carrinho'));
 
 const PORT = process.env.PORT || 3000;
 

@@ -30,6 +30,19 @@ db.exec(`
     fragrancia         TEXT,
     quantidade_estoque INTEGER NOT NULL DEFAULT 0
   );
+
+    CREATE TABLE IF NOT EXISTS carrinhos (
+    id            TEXT PRIMARY KEY,
+    atualizado_em TEXT NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS itens_carrinho (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    carrinho_id TEXT NOT NULL REFERENCES carrinhos(id) ON DELETE CASCADE,
+    variacao_id INTEGER NOT NULL REFERENCES variacoes(id),
+    quantidade  INTEGER NOT NULL CHECK (quantidade > 0),
+    UNIQUE (carrinho_id, variacao_id)
+  );
 `);
 
 // Dados de exemplo (só roda se o banco estiver vazio)

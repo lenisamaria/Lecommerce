@@ -5,17 +5,6 @@ const lista = document.getElementById('lista');
 const selCategorias = document.getElementById('categorias');
 const inputBusca = document.getElementById('busca');
 
-// Entrada: número. Saída: texto em reais, ex.: "R$ 39,90"
-const reais = (n) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-
-// Cria um elemento com texto (textContent evita injeção de HTML)
-function el(tag, texto, classe) {
-  const e = document.createElement(tag);
-  if (texto !== undefined) e.textContent = texto;
-  if (classe) e.className = classe;
-  return e;
-}
-
 // Carrega as categorias no <select>
 async function carregarCategorias() {
   const cats = await (await fetch('/api/categorias')).json();
@@ -48,7 +37,9 @@ async function carregarProdutos() {
     card.appendChild(el('div', reais(p.preco), 'preco'));
     // RN02: sem estoque => mostra "Indisponível" no lugar do botão de compra
     if (p.disponivel) {
-      card.appendChild(el('button', 'Adicionar ao carrinho')); // vamos ligar na próxima etapa
+      const link = el('a', 'Ver produto', 'botao');
+      link.href = 'produto.html?id=' + p.id;
+      card.appendChild(link);
     } else {
       card.appendChild(el('div', 'Indisponível', 'indisponivel'));
     }
