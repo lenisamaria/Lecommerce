@@ -7,6 +7,7 @@ app.use(express.json()); // permite receber JSON no corpo das requisições
 app.use(express.static(path.join(__dirname, '..', 'public'))); // serve a pasta public/
 app.use('/api', require('./routes/catalogo')); // todas as rotas começam com /api
 app.use('/api', require('./routes/carrinho'));
+app.use('/api', require('./routes/auth'));
 
 const PORT = process.env.PORT || 3000;
 
@@ -16,3 +17,4 @@ if (require.main === module) {
 }
 
 module.exports = app;
+app.use('/api', require('./routes/checkout'));

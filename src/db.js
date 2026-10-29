@@ -43,7 +43,42 @@ db.exec(`
     quantidade  INTEGER NOT NULL CHECK (quantidade > 0),
     UNIQUE (carrinho_id, variacao_id)
   );
+
+    CREATE TABLE IF NOT EXISTS clientes (
+    id                 INTEGER PRIMARY KEY AUTOINCREMENT,
+    nome               TEXT NOT NULL,
+    email              TEXT NOT NULL UNIQUE,
+    senha_hash         TEXT NOT NULL,
+    consentimento_lgpd INTEGER NOT NULL,
+    consentimento_em   TEXT NOT NULL,
+    criado_em          TEXT NOT NULL
+  );
+
+    CREATE TABLE IF NOT EXISTS cupons (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    codigo       TEXT NOT NULL UNIQUE,
+    tipo         TEXT NOT NULL CHECK (tipo IN ('percentual', 'fixo')),
+    valor        REAL NOT NULL,
+    validade     TEXT NOT NULL,
+    valor_minimo REAL NOT NULL DEFAULT 0,
+    ativo        INTEGER NOT NULL DEFAULT 1
+  );
+
+  CREATE TABLE IF NOT EXISTS cupons_usados (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    cupom_id   INTEGER NOT NULL REFERENCES cupons(id),
+    cliente_id INTEGER NOT NULL REFERENCES clientes(id),
+    usado_em   TEXT NOT NULL,
+    UNIQUE (cupom_id, cliente_id)
+  );
 `);
+
+// Migration: liga o carrinho a um cliente. Só altera se a coluna ainda não existir.
+// PRAGMA table_info devolve uma linha por coluna da tabela.
+const colunasCarrinho = db.prepare('PRAGMA table_info(carrinhos)').all().map((c) => c.name);
+if (!colunasCarrinho.includes('cliente_id')) {
+  db.exec('ALTER TABLE carrinhos ADD COLUMN cliente_id INTEGER REFERENCES clientes(id)');
+}
 
 // Dados de exemplo (só roda se o banco estiver vazio)
 const total = db.prepare('SELECT COUNT(*) AS n FROM categorias').get().n;
@@ -88,4 +123,15 @@ if (total === 0) {
   console.log('Banco populado com dados de exemplo.');
 }
 
+// Cupons de exemplo (só entram se a tabela estiver vazia).
+// O EXPIRADO5 existe para testarmos a rejeição de cupom vencido (RN03).
+if (db.prepare('SELECT COUNT(*) AS n FROM cupons').get().n === 0) {
+  const addCupom = db.prepare(
+    'INSERT INTO cupons (codigo, tipo, valor, validade, valor_minimo) VALUES (?,?,?,?,?)'
+  );
+  addCupom.run('BEMVINDA10', 'percentual', 10, '2027-12-31', 0);   // 10% em qualquer compra
+  addCupom.run('VERAO20', 'fixo', 20, '2027-12-31', 150);          // R$ 20 em compras a partir de R$ 150
+  addCupom.run('EXPIRADO5', 'percentual', 5, '2024-01-01', 0);     // já vencido
+  console.log('Cupons de exemplo criados.');
+}
 module.exports = db;

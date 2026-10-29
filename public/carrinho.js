@@ -58,11 +58,22 @@ async function carregar() {
 
   area.appendChild(el('h3', 'Total: ' + reais(c.total)));
 
-  const finalizar = el('button', 'Finalizar compra');
-  finalizar.addEventListener('click', () =>
-    alert('Login e checkout serão feitos na próxima etapa.')
-  );
-  area.appendChild(finalizar);
+  const finalizar = el('button', 'Finalizar compra');   // <- esta linha CRIA o botão
+  finalizar.addEventListener('click', () => {
+    if (!getToken()) {
+      // RS001: cliente não autenticado vai para o login; o carrinho continua guardado
+      location.href = 'login.html?voltar=carrinho.html';
+      return;
+    }
+    finalizar.addEventListener('click', () => {
+      if (!getToken()) {
+        location.href = 'login.html?voltar=carrinho.html';
+        return;
+      }
+      location.href = 'checkout.html'; // <- trocou o alert por esta linha
+    });
+  });
+  area.appendChild(finalizar);                           // <- e esta coloca na tela
 
   atualizarContador();
 }

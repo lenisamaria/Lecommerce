@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Criar conta</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 class="logo">Minha Loja de Beleza</h1>
+    <div class="barra"><a href="index.html" class="botao">← Voltar à loja</a></div>
+  </header>
+  <main>
+    <h2>Criar conta</h2>
+    <form id="form" class="formulario">
+      <label>Nome <input id="nome" required></label>
+      <label>E-mail <input id="email" type="email" required></label>
+      <label>Senha (mínimo 8 caracteres) <input id="senha" type="password" required minlength="8"></label>
+      <label class="check">
+        <input id="consentimento" type="checkbox">
+        Li e aceito o termo de consentimento para o tratamento dos meus dados pessoais (LGPD).
+      </label>
+      <button type="submit">Cadastrar</button>
+      <p id="erro" class="mensagem erro"></p>
+      <p>Já tem conta? <a href="login.html">Entrar</a></p>
+    </form>
+  </main>
+  <script src="comum.js"></script>
+  <script src="cadastro.js"></script>
+</body>
+</html>

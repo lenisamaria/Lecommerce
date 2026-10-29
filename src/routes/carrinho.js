@@ -153,3 +153,5 @@ router.delete('/carrinho/:id/itens/:itemId', (req, res) => {
 });
 
 module.exports = router;
+module.exports.buscarCarrinho = buscarCarrinho; // reaproveitadas pelo checkout
+module.exports.montarCarrinho = montarCarrinho;

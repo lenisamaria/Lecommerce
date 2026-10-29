@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 class="logo">Minha Loja de Beleza</h1>
+    <div class="barra"><a href="index.html" class="botao">← Voltar à loja</a></div>
+  </header>
+  <main>
+    <h2>Entrar</h2>
+    <form id="form" class="formulario">
+      <label>E-mail <input id="email" type="email" required></label>
+      <label>Senha <input id="senha" type="password" required></label>
+      <button type="submit">Entrar</button>
+      <p id="erro" class="mensagem erro"></p>
+      <p>Não tem conta? <a id="link-cadastro" href="cadastro.html">Criar conta</a></p>
+    </form>
+  </main>
+  <script src="comum.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

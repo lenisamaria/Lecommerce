@@ -20,3 +20,13 @@ main { padding: 24px; }
 .mensagem.ok { color: #1a7f37; font-weight: bold; }
 .mensagem.erro { color: #a00; font-weight: bold; }
 main select { padding: 8px; margin: 12px 8px 12px 0; }
+.formulario { display: flex; flex-direction: column; gap: 12px; max-width: 380px; }
+.formulario label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.formulario input:not([type=checkbox]) { padding: 8px; }
+.formulario .check { flex-direction: row; align-items: flex-start; gap: 8px; }
+.checkout { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 900px; }
+.checkout input { padding: 8px; margin-right: 6px; }
+.valor { display: flex; justify-content: space-between; padding: 4px 0; }
+.valor.desconto { color: #1a7f37; }
+.valor.total { font-weight: bold; font-size: 18px; border-top: 1px solid #ccc; margin-top: 6px; padding-top: 8px; }
+@media (max-width: 700px) { .checkout { grid-template-columns: 1fr; } }

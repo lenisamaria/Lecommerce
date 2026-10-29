@@ -38,3 +38,46 @@ async function atualizarContador() {
 }
 
 document.addEventListener('DOMContentLoaded', atualizarContador);
+
+// ---------- Autenticação ----------
+const getToken = () => localStorage.getItem('token');
+
+// Remove o token e volta para a página inicial
+function sair() {
+  localStorage.removeItem('token');
+  location.href = 'index.html';
+}
+
+// Igual ao fetch, mas envia o token e guarda o token renovado que o servidor devolve.
+async function fetchAuth(url, opcoes = {}) {
+  const r = await fetch(url, {
+    ...opcoes,
+    headers: { ...(opcoes.headers || {}), Authorization: 'Bearer ' + getToken() },
+  });
+  const novo = r.headers.get('X-Novo-Token'); // expiração deslizante (RNF02)
+  if (novo) localStorage.setItem('token', novo);
+  return r;
+}
+
+// Desenha no cabeçalho "Entrar" ou "Olá, Nome | Sair".
+async function atualizarConta() {
+  const area = document.getElementById('area-conta');
+  if (!area) return;
+  area.innerHTML = '';
+
+  if (getToken()) {
+    const r = await fetchAuth('/api/auth/me');
+    if (r.ok) {
+      const { cliente } = await r.json();
+      const sairBtn = el('button', 'Sair');
+      sairBtn.addEventListener('click', sair);
+      area.append(el('span', 'Olá, ' + cliente.nome + ' '), sairBtn);
+      return;
+    }
+    localStorage.removeItem('token'); // token vencido ou inválido
+  }
+  const entrar = el('a', 'Entrar', 'botao');
+  entrar.href = 'login.html';
+  area.appendChild(entrar);
+}
+document.addEventListener('DOMContentLoaded', atualizarConta);

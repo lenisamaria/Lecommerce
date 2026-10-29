@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finalizar compra</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 class="logo">Minha Loja de Beleza</h1>
+    <div class="barra">
+      <a href="carrinho.html" class="botao">← Voltar ao carrinho</a>
+      <span style="flex:1"></span>
+      <span id="area-conta"></span>
+    </div>
+  </header>
+  <main>
+    <h2>Finalizar compra</h2>
+    <div class="checkout">
+      <section>
+        <h3>Entrega</h3>
+        <input id="cep" placeholder="CEP (ex.: 37500-000)" maxlength="9">
+        <button id="btn-cep">Calcular frete</button>
+        <p id="msg-cep" class="mensagem"></p>
+
+        <h3>Cupom de desconto</h3>
+        <input id="cupom" placeholder="Código do cupom">
+        <button id="btn-cupom">Aplicar</button>
+        <p id="msg-cupom" class="mensagem"></p>
+      </section>
+
+      <section>
+        <h3>Resumo do pedido</h3>
+        <div id="itens"></div>
+        <div id="valores"></div>
+        <p id="avisos" class="mensagem erro"></p>
+      </section>
+    </div>
+  </main>
+  <script src="comum.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>
