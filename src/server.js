@@ -8,6 +8,7 @@ app.use(express.static(path.join(__dirname, '..', 'public'))); // serve a pasta 
 app.use('/api', require('./routes/catalogo')); // todas as rotas começam com /api
 app.use('/api', require('./routes/carrinho'));
 app.use('/api', require('./routes/auth'));
+app.use('/api', require('./routes/pedidos'));
 
 const PORT = process.env.PORT || 3000;
 

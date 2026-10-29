@@ -24,6 +24,18 @@
         <button id="btn-cep">Calcular frete</button>
         <p id="msg-cep" class="mensagem"></p>
 
+        <h3>Endereço de entrega</h3>
+        <input id="endereco" placeholder="Rua, número, bairro, cidade" style="width:100%">
+
+        <h3>Pagamento</h3>
+        <label><input type="radio" name="pagamento" value="pix" checked> Pix</label><br>
+        <label><input type="radio" name="pagamento" value="cartao"> Cartão (crédito ou débito)</label><br>
+        <label><input type="radio" name="pagamento" value="boleto"> Boleto</label>
+        <p class="mensagem">Pagamento simulado: nenhum dado de cartão é solicitado ou armazenado.</p>
+
+        <button id="btn-confirmar">Confirmar pedido</button>
+        <p id="msg-pedido" class="mensagem erro"></p>
+
         <h3>Cupom de desconto</h3>
         <input id="cupom" placeholder="Código do cupom">
         <button id="btn-cupom">Aplicar</button>

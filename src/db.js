@@ -71,6 +71,32 @@ db.exec(`
     usado_em   TEXT NOT NULL,
     UNIQUE (cupom_id, cliente_id)
   );
+
+    CREATE TABLE IF NOT EXISTS pedidos (
+    id                INTEGER PRIMARY KEY AUTOINCREMENT,
+    cliente_id        INTEGER NOT NULL REFERENCES clientes(id),
+    status            TEXT NOT NULL,
+    cep               TEXT NOT NULL,
+    endereco_entrega  TEXT NOT NULL,
+    metodo_pagamento  TEXT NOT NULL CHECK (metodo_pagamento IN ('pix', 'cartao', 'boleto')),
+    subtotal          REAL NOT NULL,
+    desconto          REAL NOT NULL DEFAULT 0,
+    valor_frete       REAL NOT NULL,
+    total             REAL NOT NULL,
+    cupom_codigo      TEXT,
+    codigo_transacao  TEXT,
+    criado_em         TEXT NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS itens_pedido (
+    id                 INTEGER PRIMARY KEY AUTOINCREMENT,
+    pedido_id          INTEGER NOT NULL REFERENCES pedidos(id),
+    variacao_id        INTEGER NOT NULL REFERENCES variacoes(id),
+    nome_produto       TEXT NOT NULL,
+    descricao_variacao TEXT,
+    preco_unitario     REAL NOT NULL,
+    quantidade         INTEGER NOT NULL
+  );
 `);
 
 // Migration: liga o carrinho a um cliente. Só altera se a coluna ainda não existir.

@@ -63,3 +63,39 @@ async function atualizar() {
 document.getElementById('btn-cep').addEventListener('click', atualizar);
 document.getElementById('btn-cupom').addEventListener('click', atualizar);
 atualizar(); // já mostra o resumo ao abrir a página
+
+// Confirmar pedido
+// Entrada: CEP, cupom, endereço e forma de pagamento escolhidos.
+// Saída: pedido criado e redirecionamento para a página de confirmação.
+document.getElementById('btn-confirmar').addEventListener('click', async () => {
+  const btn = document.getElementById('btn-confirmar');
+  const msg = document.getElementById('msg-pedido');
+  msg.textContent = '';
+  btn.disabled = true; // evita criar dois pedidos com clique duplo
+
+  try {
+    const metodo = document.querySelector('input[name="pagamento"]:checked').value;
+    const r = await fetchAuth('/api/pedidos', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        carrinho_id: carrinhoId,
+        cep: inputCep.value,
+        cupom: inputCupom.value.trim(),
+        endereco: document.getElementById('endereco').value,
+        metodo_pagamento: metodo,
+      }),
+    });
+    if (r.status === 401) { location.href = 'login.html?voltar=checkout.html'; return; }
+
+    const d = await r.json();
+    if (!r.ok) { msg.textContent = d.erro; btn.disabled = false; return; }
+
+    localStorage.removeItem('carrinhoId'); // o carrinho foi esvaziado no servidor
+    location.href = 'pedido.html?id=' + d.pedido_id;
+  } catch (err) {
+    console.error(err);
+    msg.textContent = 'Erro inesperado. Abra o console (F12) para ver detalhes.';
+    btn.disabled = false;
+  }
+});

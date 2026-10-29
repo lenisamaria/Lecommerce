@@ -41,6 +41,7 @@ function montarCarrinho(id) {
     .all(id)
     .map((i) => ({
       item_id: i.item_id,
+      variacao_id: i.variacao_id,
       produto_id: i.produto_id,
       nome: i.nome,
       variacao: [i.cor, i.fragrancia].filter(Boolean).join(' / '),
