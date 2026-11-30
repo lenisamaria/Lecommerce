@@ -3,28 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Loja de Cosméticos</title>
+  <title>LeBeauty</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1 class="logo">Minha Loja de Beleza</h1>
+    <h1 class="logo">LeBeauty</h1>
     <div class="barra">
       <select id="categorias"><option value="">Todas as categorias</option></select>
       <input id="busca" type="search" placeholder="Buscar produto (ex.: batom vermelho)">
       <button id="btn-buscar">Buscar</button>
       <span id="area-conta"></span>
       <a href="carrinho.html" class="botao">🛒 Carrinho (<span id="qtd-carrinho">0</span>)</a>
-
     </div>
   </header>
 
-  <main>
+  <!-- NOVO: hero com vídeo de fundo (hero.jpg é a imagem de reserva enquanto o vídeo carrega) -->
+  <section class="hero">
+    <video class="hero-midia" autoplay muted loop playsinline poster="hero.jpg">
+      <source src="hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero-texto">
+      <p class="hero-selo">Coleção Verão</p>
+      <h2>A beleza do seu <span class="destaque">verão</span>!</h2>
+      <p>Maquiagem, skincare, cabelo e perfumaria, direto da nossa loja para a sua casa.</p>
+      <a href="#produtos" class="botao botao-primario">Ver produtos</a>
+    </div>
+  </section>
+
+  <!-- MUDOU: ganhou id="produtos", que é o destino do botão "Ver produtos" do hero -->
+  <main id="produtos">
     <h2 id="titulo-lista">Produtos</h2>
     <div id="lista" class="grade"></div>
   </main>
 
   <script src="comum.js"></script>
   <script src="app.js"></script>
+
+  <!-- NOVO: pausa o vídeo para quem ativou "reduzir movimento" no sistema (acessibilidade) -->
+  <script>
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('.hero video')?.pause();
+  </script>
 </body>
 </html>

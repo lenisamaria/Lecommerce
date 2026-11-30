@@ -1,32 +1,348 @@
-body { font-family: Arial, sans-serif; margin: 0; background: #faf6f8; color: #333; }
-header { background: #fff; padding: 16px 24px; border-bottom: 1px solid #ddd; }
-.logo { margin: 0 0 12px; text-align: center; color: #b03a6a; }
-.barra { display: flex; gap: 8px; align-items: center; }
-.barra input { flex: 1; padding: 8px; }
-.barra select, .barra button { padding: 8px 12px; }
-main { padding: 24px; }
-.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
-.card { background: #fff; border: 1px solid #e3d5db; border-radius: 8px; padding: 12px; }
-.card .foto { height: 120px; background: #f0e4ea; display: flex; align-items: center;
-              justify-content: center; font-size: 40px; border-radius: 6px; }
-.card h3 { margin: 8px 0 4px; font-size: 16px; }
-.preco { font-weight: bold; color: #b03a6a; }
-.indisponivel { color: #a00; font-weight: bold; }
-.botao { display: inline-block; padding: 8px 12px; background: #fff; border: 1px solid #888;
-         border-radius: 4px; color: #333; text-decoration: none; font-size: 13px; }
-.card .botao { margin-top: 8px; }
-.linha { display: grid; grid-template-columns: 1fr 80px 120px 90px; gap: 12px; align-items: center;
-         background: #fff; border: 1px solid #e3d5db; border-radius: 8px; padding: 12px; margin-bottom: 8px; }
-.mensagem.ok { color: #1a7f37; font-weight: bold; }
-.mensagem.erro { color: #a00; font-weight: bold; }
-main select { padding: 8px; margin: 12px 8px 12px 0; }
-.formulario { display: flex; flex-direction: column; gap: 12px; max-width: 380px; }
-.formulario label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
-.formulario input:not([type=checkbox]) { padding: 8px; }
-.formulario .check { flex-direction: row; align-items: flex-start; gap: 8px; }
-.checkout { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 900px; }
-.checkout input { padding: 8px; margin-right: 6px; }
-.valor { display: flex; justify-content: space-between; padding: 4px 0; }
-.valor.desconto { color: #1a7f37; }
-.valor.total { font-weight: bold; font-size: 18px; border-top: 1px solid #ccc; margin-top: 6px; padding-top: 8px; }
-@media (max-width: 700px) { .checkout { grid-template-columns: 1fr; } }
+/* public/style.css
+   Visual: minimalista e clean, com paleta de verão mediterrâneo.
+   Para mudar as cores do site inteiro, basta editar as variáveis do bloco :root. */
+
+/* Fontes do Google (título elegante + texto limpo). Se estiver sem internet, usa as fontes de reserva. */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap');
+
+/* ---------- Paleta e medidas (variáveis CSS) ---------- */
+:root {
+  --fundo: #FFFFFF;          /* fundo branco */
+  --superficie: #FFFFFF;     /* cards e caixas */
+  --texto: #1B2735;          /* texto do corpo: quase preto azulado */
+  --texto-suave: #5A6878;
+  --mar: #14305A;            /* AZUL ESCURO: títulos, preços, botão principal */
+  --mar-escuro: #0C2142;
+  --mar-claro: #E8EEF6;
+  --limao: #F2DC6B;          /* AMARELO LIMÃO-SICILIANO: só em detalhes sutis */
+  --limao-claro: #FBF3C8;
+  --borda: #E9ECF1;
+  --ok: #1E7B4F;
+  --erro: #B3261E;
+  --sombra: 0 8px 24px rgba(20, 48, 90, 0.08);
+  --fonte-titulo: 'Cormorant Garamond', Georgia, serif;
+  --fonte-texto: 'Jost', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  font-size: 16px;
+  line-height: 1.5;
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+h1, h2, h3 { font-family: var(--fonte-titulo); font-weight: 600; color: var(--mar); }
+h2 { font-size: 34px; margin: 0 0 20px; }
+h3 { font-size: 22px; margin: 22px 0 8px; }
+
+a { color: var(--mar); }
+
+/* Foco visível para quem navega pelo teclado (acessibilidade) */
+:focus-visible { outline: 3px solid var(--limao); outline-offset: 2px; }
+
+/* ---------- Cabeçalho ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  padding: 14px 32px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--borda);
+}
+
+.logo {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 30px;
+  letter-spacing: 0.3px;
+  color: var(--mar);
+  white-space: nowrap;
+}
+
+.barra {
+  flex: 1;
+  min-width: 280px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.barra input { flex: 1; }
+
+/* ---------- Campos ---------- */
+input, select {
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  padding: 10px 16px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--mar);
+  box-shadow: 0 0 0 3px var(--mar-claro);
+}
+input[type=checkbox], input[type=radio] { padding: 0; accent-color: var(--mar); }
+
+/* ---------- Botões ----------
+   <button> comum = ação principal (azul preenchido).
+   .botao (links) e alguns botões auxiliares = ação secundária (contorno). */
+button {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #fff;
+  background: var(--mar);
+  border: 1px solid var(--mar);
+  border-radius: 999px;
+  padding: 10px 22px;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+button:hover { background: var(--mar-escuro); transform: translateY(-1px); box-shadow: var(--sombra); }
+button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.botao,
+#area-conta button,
+.linha button,
+#btn-cep,
+#btn-cupom {
+  display: inline-block;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  color: var(--texto);
+  background: transparent;
+  border: 1px solid var(--texto-suave);
+  border-radius: 999px;
+  padding: 9px 18px;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.botao:hover,
+#area-conta button:hover,
+.linha button:hover,
+#btn-cep:hover,
+#btn-cupom:hover {
+  background: var(--mar-claro);
+  border-color: var(--mar);
+  color: var(--mar-escuro);
+  transform: none;
+  box-shadow: none;
+}
+
+/* Botão do hero (página inicial) */
+.botao-primario { background: var(--mar); color: #fff; border-color: var(--mar); padding: 12px 28px; }
+.botao-primario:hover { background: var(--mar-escuro); color: #fff; border-color: var(--mar-escuro); }
+
+#area-conta { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; }
+
+/* ---------- Hero (só na página inicial) ----------
+   A mídia (vídeo ou foto) ocupa o fundo; um degradê branco à esquerda garante a leitura do texto. */
+.hero {
+  position: relative;
+  height: min(78vh, 620px);
+  min-height: 440px;
+  overflow: hidden;
+  background: #EEF3F8;
+}
+.hero-midia {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+/* Movimento lento para quando o hero é uma FOTO (efeito "Ken Burns") */
+.hero-zoom { animation: zoomlento 26s ease-in-out infinite alternate; transform-origin: 70% 50%; }
+@keyframes zoomlento { from { transform: scale(1); } to { transform: scale(1.09); } }
+@media (prefers-reduced-motion: reduce) { .hero-zoom { animation: none; } }
+
+.hero::before {            /* branco à esquerda, sumindo para a direita */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0.9) 26%, rgba(255, 255, 255, 0) 64%);
+}
+.hero::after {             /* base do hero se dissolvendo no fundo branco da página */
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 90px;
+  z-index: 1;
+  background: linear-gradient(0deg, #fff, rgba(255, 255, 255, 0));
+}
+.hero-texto {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+.hero-texto .hero-selo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--mar);
+}
+.hero-texto .hero-selo::before { content: ""; width: 36px; height: 2px; background: var(--limao); }
+.hero-texto h2 {
+  font-size: clamp(40px, 5.6vw, 72px);
+  font-weight: 500;
+  line-height: 1.02;
+  margin: 0 0 16px;
+  max-width: 560px;
+}
+.destaque { background: linear-gradient(transparent 64%, var(--limao) 64%); padding: 0 4px; }
+.hero-texto p:not(.hero-selo) { font-size: 18px; max-width: 400px; color: var(--texto-suave); margin: 0 0 28px; }
+
+/* Opcional: use <section class="hero hero--invertido"> para colocar o texto à DIREITA
+   (útil quando as flores ou a modelo da sua mídia estão no lado esquerdo). */
+.hero--invertido::before {
+  background: linear-gradient(270deg, #fff 0%, rgba(255, 255, 255, 0.9) 26%, rgba(255, 255, 255, 0) 64%);
+}
+.hero--invertido .hero-texto { align-items: flex-end; text-align: right; }
+.hero--invertido .hero-selo { flex-direction: row-reverse; }
+
+/* ---------- Conteúdo ---------- */
+main { max-width: 1200px; margin: 0 auto; padding: 36px 32px 64px; }
+
+main > h2::after, #titulo-lista::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-top: 10px;
+  border-radius: 2px;
+  background: var(--limao);
+}
+
+/* ---------- Vitrine de produtos ---------- */
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 24px; }
+
+.card {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  padding: 14px 14px 18px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover { transform: translateY(-4px); box-shadow: var(--sombra); border-color: var(--limao); }
+
+/* Espaço da foto do produto: tons suaves de azul e limão até termos fotos de verdade */
+.card .foto {
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #EEF3F8, #FBF3C8);
+}
+.card:nth-child(4n+2) .foto { background: linear-gradient(135deg, #FFF8DC, #EAF1F8); }
+.card:nth-child(4n+3) .foto { background: linear-gradient(135deg, #EAF1F8, #F7F3E1); }
+.card:nth-child(4n+4) .foto { background: linear-gradient(135deg, #FFFBE6, #E4ECF5); }
+
+.card h3 { font-size: 21px; margin: 14px 0 4px; }
+.card div { font-size: 14px; color: var(--texto-suave); }
+
+.preco { font-weight: 500; font-size: 17px; color: var(--mar); }
+.card .preco { margin-top: 6px; font-size: 17px; color: var(--mar); }
+.card .botao { margin-top: 12px; }
+
+.indisponivel,
+.card .indisponivel { margin-top: 12px; color: #9A3B26; font-weight: 500; font-size: 14px; }
+
+/* ---------- Mensagens ---------- */
+.mensagem { font-size: 14px; min-height: 20px; margin: 8px 0; color: var(--texto-suave); }
+.mensagem.ok { color: var(--ok); font-weight: 500; }
+.mensagem.erro { color: var(--erro); font-weight: 500; }
+
+/* ---------- Página do produto ---------- */
+main select { margin: 14px 10px 14px 0; }
+
+/* ---------- Carrinho ---------- */
+.linha {
+  display: grid;
+  grid-template-columns: 1fr 90px 120px 100px;
+  gap: 14px;
+  align-items: center;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 10px;
+}
+.linha input { width: 80px; border-radius: 10px; padding: 8px 10px; }
+.linha .preco { text-align: right; }
+
+/* ---------- Formulários (login e cadastro) ---------- */
+.formulario { display: flex; flex-direction: column; gap: 14px; max-width: 400px; }
+.formulario label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--texto-suave); }
+.formulario input:not([type=checkbox]) { border-radius: 12px; }
+.formulario .check { flex-direction: row; align-items: flex-start; gap: 10px; line-height: 1.4; }
+.formulario button { align-self: flex-start; }
+
+/* ---------- Checkout e pedido ---------- */
+.checkout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 960px; }
+.checkout input:not([type=radio]) { border-radius: 12px; margin-right: 6px; }
+.checkout section:last-child {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  padding: 8px 24px 20px;
+  align-self: start;
+}
+.checkout label { display: inline-block; margin: 4px 0; }
+
+.valor { display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; font-size: 15px; }
+.valor.desconto { color: var(--ok); }
+.valor.total {
+  font-family: var(--fonte-titulo);
+  font-size: 26px;
+  font-weight: 600;
+  border-top: 1px solid var(--borda);
+  margin-top: 10px;
+  padding-top: 12px;
+}
+
+/* ---------- Telas pequenas ---------- */
+@media (max-width: 720px) {
+  header { padding: 12px 18px; }
+  .barra { flex-wrap: wrap; }
+  .hero { height: 480px; }
+  .hero::before { background: linear-gradient(180deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.78) 55%, rgba(255,255,255,.1) 100%); }
+  .hero-texto { padding: 48px 20px 0; justify-content: flex-start; }
+  main { padding: 24px 18px 48px; }
+  .checkout { grid-template-columns: 1fr; gap: 20px; }
+  .linha { grid-template-columns: 1fr 80px; }
+  .linha .preco { text-align: left; }
+}
