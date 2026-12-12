@@ -12,6 +12,17 @@ function el(tag, texto, classe) {
   return e;
 }
 
+// Entrada: média (ex.: 4.3). Saída: texto com 5 estrelas, ex.: "★★★★☆"
+function estrelasTexto(media) {
+  const cheias = Math.round(media);
+  return '★'.repeat(cheias) + '☆'.repeat(5 - cheias);
+}
+
+// Entrada: média. Saída: "4,3" (vírgula, como no Brasil)
+const notaTexto = (media) => media.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+// ---------- Carrinho ----------
+
 // Entrada: nada. Saída: id de um carrinho válido (reaproveita o do navegador ou cria outro).
 async function obterCarrinhoId() {
   const salvo = localStorage.getItem('carrinhoId');
@@ -37,8 +48,6 @@ async function atualizarContador() {
   span.textContent = c.itens.reduce((soma, i) => soma + i.quantidade, 0);
 }
 
-document.addEventListener('DOMContentLoaded', atualizarContador);
-
 // ---------- Autenticação ----------
 const getToken = () => localStorage.getItem('token');
 
@@ -59,7 +68,7 @@ async function fetchAuth(url, opcoes = {}) {
   return r;
 }
 
-// Desenha no cabeçalho "Entrar" ou "Olá, Nome | Sair".
+// Desenha no cabeçalho "Entrar" ou "Olá, Nome | Sair". O nome leva à página "Minha conta".
 async function atualizarConta() {
   const area = document.getElementById('area-conta');
   if (!area) return;
@@ -69,9 +78,11 @@ async function atualizarConta() {
     const r = await fetchAuth('/api/auth/me');
     if (r.ok) {
       const { cliente } = await r.json();
+      const minhaConta = el('a', 'Olá, ' + cliente.nome.split(' ')[0], 'link-conta');
+      minhaConta.href = 'conta.html';
       const sairBtn = el('button', 'Sair');
       sairBtn.addEventListener('click', sair);
-      area.append(el('span', 'Olá, ' + cliente.nome + ' '), sairBtn);
+      area.append(minhaConta, sairBtn);
       return;
     }
     localStorage.removeItem('token'); // token vencido ou inválido
@@ -80,4 +91,5 @@ async function atualizarConta() {
   entrar.href = 'login.html';
   area.appendChild(entrar);
 }
+document.addEventListener('DOMContentLoaded', atualizarContador);
 document.addEventListener('DOMContentLoaded', atualizarConta);

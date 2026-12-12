@@ -9,6 +9,8 @@ app.use('/api', require('./routes/catalogo')); // todas as rotas começam com /a
 app.use('/api', require('./routes/carrinho'));
 app.use('/api', require('./routes/auth'));
 app.use('/api', require('./routes/pedidos'));
+app.use('/api', require('./routes/avaliacoes'));
+app.use('/api', require('./routes/conta'));
 
 const PORT = process.env.PORT || 3000;
 

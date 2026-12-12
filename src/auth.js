@@ -3,7 +3,6 @@ const jwt = require('jsonwebtoken');
 const db = require('./db');
 
 // O segredo assina os tokens. Em produção vem de variável de ambiente, nunca do código.
-// (Se você publicar o repositório, não coloque um segredo real aqui.)
 const SEGREDO = process.env.JWT_SECRET || 'segredo-de-desenvolvimento-trocar-em-producao';
 const EXPIRA = '30m'; // RNF02
 
@@ -21,10 +20,17 @@ function autenticar(req, res, next) {
   }
   try {
     const dados = jwt.verify(token, SEGREDO); // lança erro se assinatura inválida ou vencido
-    const cliente = db.prepare('SELECT id, nome, email FROM clientes WHERE id = ?').get(dados.id);
-    if (!cliente) return res.status(401).json({ erro: 'Faça login para continuar' });
+    const cliente = db
+      .prepare('SELECT id, nome, email, excluido_em FROM clientes WHERE id = ?')
+      .get(dados.id);
 
-    req.cliente = cliente;
+    // Conta excluída (LGPD): o token ainda seria válido por até 30 min, então o servidor
+    // precisa consultar o banco e recusar. Um JWT sozinho não "sabe" que a conta foi apagada.
+    if (!cliente || cliente.excluido_em) {
+      return res.status(401).json({ erro: 'Faça login para continuar' });
+    }
+
+    req.cliente = { id: cliente.id, nome: cliente.nome, email: cliente.email };
     res.set('X-Novo-Token', gerarToken(cliente)); // expiração deslizante: renova a cada uso
     next(); // segue para a rota
   } catch (e) {

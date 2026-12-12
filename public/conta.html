@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minha conta | LeBeauty</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 class="logo"><a href="index.html">LeBeauty</a></h1>
+    <div class="barra">
+      <a href="index.html" class="botao">← Voltar à loja</a>
+      <span style="flex:1"></span>
+      <span id="area-conta"></span>
+      <a href="carrinho.html" class="botao">🛒 Carrinho (<span id="qtd-carrinho">0</span>)</a>
+    </div>
+  </header>
+
+  <main>
+    <h2>Minha conta</h2>
+
+    <section class="bloco-conta">
+      <h3>Meus dados</h3>
+      <div id="dados"></div>
+    </section>
+
+    <section class="bloco-conta">
+      <h3>Meus pedidos</h3>
+      <div id="pedidos"></div>
+    </section>
+
+    <section class="bloco-conta">
+      <h3>Privacidade e dados pessoais (LGPD)</h3>
+      <p>
+        Você pode solicitar a exclusão da sua conta e dos seus dados pessoais a qualquer momento.
+        Serão eliminados: nome, e-mail, senha, avaliações, carrinho e endereço de entrega dos pedidos.
+        Os pedidos já realizados (itens, valores e datas) são mantidos <strong>sem identificar você</strong>,
+        porque a lei exige a guarda de registros fiscais e contábeis.
+      </p>
+
+      <div class="zona-perigo">
+        <h3>Excluir minha conta</h3>
+        <label>Digite a sua senha para confirmar
+          <input type="password" id="senha-exclusao" autocomplete="current-password">
+        </label>
+        <label class="check">
+          <input type="checkbox" id="ciente">
+          Entendo que esta ação é permanente e não pode ser desfeita.
+        </label>
+        <button id="btn-excluir" type="button" class="perigo">Excluir minha conta</button>
+        <p id="msg-exclusao" class="mensagem"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="comum.js"></script>
+  <script src="conta.js"></script>
+</body>
+</html>

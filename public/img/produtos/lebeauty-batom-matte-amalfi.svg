@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="LeBeauty Batom Matte Amalfi">
+<title>LeBeauty Batom Matte Amalfi</title>
+<defs><linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDF1E6"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs>
+<rect width="400" height="300" fill="url(#fundo)"/>
+<circle cx="330" cy="62" r="34" fill="#F2DC6B" opacity=".35"/>
+<ellipse cx="200" cy="240" rx="118" ry="11" fill="#14305A" opacity=".10"/>
+<g transform="translate(200 238) scale(1.25) translate(-200 -238)">
+<rect x="178" y="172" width="44" height="64" rx="5" fill="#14305A"/>
+<rect x="182" y="150" width="36" height="24" rx="3" fill="#C9A24B"/>
+<path d="M187 150 L187 112 L213 96 L213 150 Z" fill="#B5252B"/>
+<rect x="184" y="178" width="5" height="50" rx="2.5" fill="#fff" opacity=".2"/>
+</g>
+</svg>

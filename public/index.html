@@ -11,14 +11,14 @@
     <h1 class="logo">LeBeauty</h1>
     <div class="barra">
       <select id="categorias"><option value="">Todas as categorias</option></select>
-      <input id="busca" type="search" placeholder="Buscar produto (ex.: batom vermelho)">
+      <input id="busca" type="search" placeholder="Buscar produto ou marca (ex.: batom, NARS)">
       <button id="btn-buscar">Buscar</button>
       <span id="area-conta"></span>
       <a href="carrinho.html" class="botao">🛒 Carrinho (<span id="qtd-carrinho">0</span>)</a>
     </div>
   </header>
 
-  <!-- NOVO: hero com vídeo de fundo (hero.jpg é a imagem de reserva enquanto o vídeo carrega) -->
+  <!-- Hero com vídeo de fundo (hero.jpg é a imagem de reserva enquanto o vídeo carrega) -->
   <section class="hero">
     <video class="hero-midia" autoplay muted loop playsinline poster="hero.jpg">
       <source src="hero.mp4" type="video/mp4">
@@ -31,16 +31,59 @@
     </div>
   </section>
 
-  <!-- MUDOU: ganhou id="produtos", que é o destino do botão "Ver produtos" do hero -->
   <main id="produtos">
     <h2 id="titulo-lista">Produtos</h2>
-    <div id="lista" class="grade"></div>
+
+    <div class="vitrine">
+      <!-- NOVO: barra de filtros -->
+      <aside class="filtros">
+        <div class="filtro-grupo">
+          <h3>Marca</h3>
+          <div id="filtro-marcas"></div>
+        </div>
+        <div class="filtro-grupo">
+          <h3>Preço</h3>
+          <div id="filtro-preco"></div>
+        </div>
+        <div class="filtro-grupo">
+          <h3>Avaliação</h3>
+          <div id="filtro-nota"></div>
+        </div>
+        <div class="filtro-grupo">
+          <h3>Disponibilidade</h3>
+          <label class="opcao"><input type="checkbox" id="so-disponiveis"> Somente disponíveis</label>
+        </div>
+        <button id="limpar" type="button" class="secundario">Limpar filtros</button>
+      </aside>
+
+      <section>
+        <div class="barra-resultado">
+          <span id="contador"></span>
+          <label class="ordenar">Ordenar por
+            <select id="ordenar">
+              <option value="">Marca</option>
+              <option value="nome">Nome (A-Z)</option>
+              <option value="preco_asc">Menor preço</option>
+              <option value="preco_desc">Maior preço</option>
+              <option value="avaliacao">Mais bem avaliados</option>
+            </select>
+          </label>
+        </div>
+        <div id="lista" class="grade"></div>
+      </section>
+    </div>
   </main>
+
+  <footer class="rodape">
+    Projeto acadêmico (ECOT11A – UNIFEI), sem fins comerciais. Marcas e nomes de produtos de terceiros pertencem aos
+    seus respectivos titulares e aparecem apenas para identificação. Preços, estoques e descrições são fictícios;
+    as imagens são ilustrações genéricas e as avaliações de clientes de exemplo são fictícias.
+  </footer>
 
   <script src="comum.js"></script>
   <script src="app.js"></script>
 
-  <!-- NOVO: pausa o vídeo para quem ativou "reduzir movimento" no sistema (acessibilidade) -->
+  <!-- Pausa o vídeo para quem ativou "reduzir movimento" no sistema (acessibilidade) -->
   <script>
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('.hero video')?.pause();
   </script>

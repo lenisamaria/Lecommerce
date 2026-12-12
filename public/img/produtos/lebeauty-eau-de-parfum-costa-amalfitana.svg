@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="LeBeauty Eau de Parfum Costa Amalfitana">
+<title>LeBeauty Eau de Parfum Costa Amalfitana</title>
+<defs><linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1F5F9"/><stop offset="1" stop-color="#FBF3C8"/></linearGradient></defs>
+<rect width="400" height="300" fill="url(#fundo)"/>
+<circle cx="330" cy="62" r="34" fill="#F2DC6B" opacity=".35"/>
+<ellipse cx="200" cy="240" rx="118" ry="11" fill="#14305A" opacity=".10"/>
+<g transform="translate(200 238) scale(1.25) translate(-200 -238)">
+<rect x="154" y="124" width="92" height="112" rx="12" fill="#F2DC6B" opacity=".95"/>
+<rect x="164" y="150" width="72" height="76" rx="6" fill="#fff" opacity=".35"/>
+<rect x="176" y="168" width="48" height="26" rx="3" fill="#14305A" opacity=".9"/>
+<rect x="188" y="104" width="24" height="22" rx="3" fill="#C9A24B"/>
+<rect x="178" y="76" width="44" height="30" rx="6" fill="#C9A24B"/>
+</g>
+</svg>

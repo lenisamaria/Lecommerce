@@ -21,7 +21,7 @@ Avaliações de produtos, exclusão de conta (LGPD), painel do proprietário e t
 Pré-requisito: [Node.js](https://nodejs.org) (versão LTS).
 
 ```bash
-git clone https://github.com/lenisamaria/ecommerce-cosmeticos.git
+git clone https://github.com/lenisamaria/Lecommerce.git
 cd ecommerce-cosmeticos
 npm install
 npm run dev

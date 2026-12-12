@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="LeBeauty Gloss Labial Brilho">
+<title>LeBeauty Gloss Labial Brilho</title>
+<defs><linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF8DC"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs>
+<rect width="400" height="300" fill="url(#fundo)"/>
+<circle cx="330" cy="62" r="34" fill="#F2DC6B" opacity=".35"/>
+<ellipse cx="200" cy="240" rx="118" ry="11" fill="#14305A" opacity=".10"/>
+<g transform="translate(200 238) scale(1.25) translate(-200 -238)">
+<rect x="186" y="122" width="28" height="114" rx="9" fill="#F5B7A0"/>
+<rect x="190" y="84" width="20" height="42" rx="5" fill="#14305A"/>
+<rect x="192" y="130" width="4" height="96" rx="2" fill="#fff" opacity=".35"/>
+</g>
+</svg>

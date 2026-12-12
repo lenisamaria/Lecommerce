@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="LeBeauty Protetor Solar Facial FPS 50">
+<title>LeBeauty Protetor Solar Facial FPS 50</title>
+<defs><linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1F5F9"/><stop offset="1" stop-color="#FBF3C8"/></linearGradient></defs>
+<rect width="400" height="300" fill="url(#fundo)"/>
+<circle cx="330" cy="62" r="34" fill="#F2DC6B" opacity=".35"/>
+<ellipse cx="200" cy="240" rx="118" ry="11" fill="#14305A" opacity=".10"/>
+<g transform="translate(200 238) scale(1.25) translate(-200 -238)">
+<path d="M166 84 L234 84 L226 214 L174 214 Z" fill="#FBF3C8"/>
+<path d="M166 84 L234 84 L233 98 L167 98 Z" fill="#BCB696"/>
+<path d="M172 160 L228 160 L226 190 L174 190 Z" fill="#14305A" opacity=".9"/>
+<rect x="174" y="214" width="52" height="24" rx="5" fill="#14305A"/>
+<rect x="178" y="104" width="6" height="100" rx="3" fill="#fff" opacity=".28"/>
+</g>
+</svg>
